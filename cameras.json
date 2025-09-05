@@ -1,0 +1,25 @@
+{
+  "save_dir": "falls",
+  "global": {
+    "device": "cpu",
+    "target_width": 0,
+    "pre_sec": 5,
+    "post_sec": 7,
+    "ffmpeg_options": "rtsp_transport;tcp",
+    "frame_grabber_buffer": 1
+  },
+  "cameras": [
+    {
+      "name": "Lobby",
+      "rtsp": "rtsp://admin:05010108Zz@10.186.77.65:554",
+      "ratio_thr_norm": 1.6,
+      "angle_thr_deg": 45,
+      "vel_thr": 3.0,
+      "fall_speed_frames": 12,
+      "lie_confirm_frames": 18,
+      "baseline_ratio": 0.60,
+      "baseline_angle": 10.0,
+      "auto_calibrate": true
+    }
+  ]
+}
