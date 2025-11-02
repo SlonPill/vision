@@ -1,0 +1,62 @@
+# Core dependencies
+opencv-python>=4.8.0
+numpy>=1.24.0
+pillow>=10.0.0
+
+# Video processing
+# For GStreamer support, install system package: libgstreamer1.0-dev
+
+# AI/ML
+ultralytics>=8.0.0  # YOLO models
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Qwen2.5-VL (optional, requires GPU with 8GB+ VRAM)
+# transformers>=4.37.0
+# qwen-vl-utils>=0.0.1
+# accelerate>=0.24.0
+# bitsandbytes>=0.41.0  # For quantization
+
+# Web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+websockets>=12.0
+python-multipart>=0.0.6
+jinja2>=3.1.2
+
+# Database
+sqlalchemy>=2.0.0
+alembic>=1.12.0  # Database migrations
+aiosqlite>=0.19.0  # Async SQLite
+
+# Authentication & Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-dotenv>=1.0.0
+
+# Notifications
+aiosmtplib>=3.0.0  # Email
+python-telegram-bot>=20.0  # Telegram (optional)
+
+# Utilities
+pydantic>=2.0.0
+pyyaml>=6.0
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Monitoring & Logging
+psutil>=5.9.0  # System monitoring
+colorama>=0.4.6  # Colored logs
+
+# Development & Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+black>=23.0.0  # Code formatting
+flake8>=6.1.0  # Linting
+mypy>=1.5.0  # Type checking
+
+# Optional: DeepStream
+# Requires NVIDIA DeepStream SDK installation
+# pygobject>=3.42.0
+# pyds (from DeepStream SDK)

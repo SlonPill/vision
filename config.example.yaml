@@ -1,0 +1,115 @@
+# Example configuration for NVR Dashboard
+
+# System settings
+system:
+  host: "0.0.0.0"
+  port: 8080
+  debug: false
+  log_level: "INFO"
+  log_file: "logs/nvr_dashboard.log"
+
+# Database
+database:
+  url: "sqlite:///nvr_dashboard.db"
+  # For PostgreSQL:
+  # url: "postgresql://user:password@localhost:5432/nvr_dashboard"
+
+# Video storage
+storage:
+  video_path: "./recordings"
+  max_storage_gb: 500
+  auto_cleanup_days: 30
+  # Storage strategy: "local", "s3", "nfs"
+  strategy: "local"
+
+# AI Models
+ai:
+  device: "cuda"  # cuda, cpu
+  fall_detection:
+    model_path: "./yolo11n-pose.pt"
+    confidence_threshold: 0.5
+    ratio_threshold: 1.6
+    angle_threshold_deg: 45.0
+    velocity_threshold: 3.0
+
+  # Qwen2.5-VL (optional, requires GPU)
+  qwen:
+    enabled: false
+    model_name: "Qwen/Qwen2-VL-7B-Instruct"
+    quantization: "4bit"  # 4bit, 8bit, null
+
+# Performance
+performance:
+  use_deepstream: false
+  gpu_id: 0
+  batch_size: 16
+  max_cameras: 50
+  workers_per_camera: 1
+
+# Cameras
+cameras:
+  - id: "cam001"
+    name: "Main Entrance"
+    rtsp_url: "rtsp://admin:password@192.168.1.100:554/stream"
+    location: "1st Floor"
+    group: "Entrances"
+    fall_detection_enabled: true
+    record_continuously: false
+    record_on_events: true
+    pre_record_seconds: 5
+    post_record_seconds: 10
+
+  - id: "cam002"
+    name: "Parking Lot"
+    rtsp_url: "rtsp://admin:password@192.168.1.101:554/stream"
+    location: "Outside"
+    group: "Perimeter"
+    fall_detection_enabled: false
+    record_continuously: true
+
+# Camera groups
+camera_groups:
+  - id: "entrances"
+    name: "Входы"
+    description: "Все входные камеры"
+
+  - id: "perimeter"
+    name: "Периметр"
+    description: "Внешние камеры"
+
+# Notifications
+notifications:
+  email:
+    enabled: true
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    from_address: "nvr@company.com"
+
+  telegram:
+    enabled: false
+    bot_token: "YOUR_BOT_TOKEN"
+    chat_id: "YOUR_CHAT_ID"
+
+  websocket:
+    enabled: true
+
+# Security
+security:
+  jwt_secret: "CHANGE_THIS_SECRET_KEY_IN_PRODUCTION"
+  jwt_expiry_hours: 24
+  password_min_length: 8
+  require_https: false
+
+# Users (initial setup)
+users:
+  - username: "admin"
+    email: "admin@company.com"
+    password_hash: "$2b$12$..."  # Use bcrypt to hash
+    role: "admin"
+
+  - username: "operator"
+    email: "operator@company.com"
+    password_hash: "$2b$12$..."
+    role: "operator"

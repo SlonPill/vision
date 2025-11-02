@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVR Security Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>🔒 Security NVR Dashboard</h1>
+                <span class="status-indicator" id="systemStatus">● ONLINE</span>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Admin</span>
+                    <button id="logoutBtn" class="btn-secondary">Выход</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="nav-item active" data-view="cameras">
+                            <span class="icon">📹</span>
+                            <span class="text">Камеры</span>
+                        </li>
+                        <li class="nav-item" data-view="events">
+                            <span class="icon">⚠️</span>
+                            <span class="text">События</span>
+                            <span class="badge" id="eventsBadge">0</span>
+                        </li>
+                        <li class="nav-item" data-view="analytics">
+                            <span class="icon">📊</span>
+                            <span class="text">Аналитика</span>
+                        </li>
+                        <li class="nav-item" data-view="settings">
+                            <span class="icon">⚙️</span>
+                            <span class="text">Настройки</span>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Camera Groups -->
+                <div class="camera-groups">
+                    <h3>Группы камер</h3>
+                    <ul id="cameraGroupsList">
+                        <li class="group-item active" data-group="all">
+                            <span>Все камеры</span>
+                            <span class="count" id="allCamerasCount">0</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Cameras View -->
+                <div id="camerasView" class="view active">
+                    <div class="view-header">
+                        <h2>Камеры</h2>
+                        <div class="view-controls">
+                            <select id="gridSize" class="select-control">
+                                <option value="2x2">2x2</option>
+                                <option value="3x3">3x3</option>
+                                <option value="4x4" selected>4x4</option>
+                                <option value="5x5">5x5</option>
+                                <option value="6x6">6x6</option>
+                            </select>
+                            <button id="fullscreenBtn" class="btn-icon" title="Полноэкранный режим">⛶</button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Grid -->
+                    <div id="cameraGrid" class="camera-grid grid-4x4">
+                        <!-- Cameras will be populated here by JS -->
+                    </div>
+                </div>
+
+                <!-- Events View -->
+                <div id="eventsView" class="view">
+                    <div class="view-header">
+                        <h2>События</h2>
+                        <div class="view-controls">
+                            <select id="eventTypeFilter" class="select-control">
+                                <option value="all">Все события</option>
+                                <option value="fall_detected">Падения</option>
+                                <option value="person_detected">Обнаружение людей</option>
+                                <option value="motion_detected">Движение</option>
+                            </select>
+                            <input type="date" id="eventDateFilter" class="input-control">
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <div id="eventsList" class="events-list">
+                        <!-- Events will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Analytics View -->
+                <div id="analyticsView" class="view">
+                    <div class="view-header">
+                        <h2>Аналитика</h2>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="stat-card">
+                            <h3>Всего камер</h3>
+                            <div class="stat-value" id="totalCameras">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Онлайн</h3>
+                            <div class="stat-value success" id="onlineCameras">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>События сегодня</h3>
+                            <div class="stat-value" id="todayEvents">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Падения сегодня</h3>
+                            <div class="stat-value warning" id="todayFalls">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts would go here -->
+                    <div class="charts-container">
+                        <canvas id="eventsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="settingsView" class="view">
+                    <div class="view-header">
+                        <h2>Настройки</h2>
+                    </div>
+                    <div class="settings-content">
+                        <p>Настройки системы</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Event Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <div class="toast-content">
+            <span class="toast-icon">⚠️</span>
+            <div class="toast-message">
+                <strong id="toastTitle">Событие</strong>
+                <p id="toastBody">Описание события</p>
+            </div>
+            <button class="toast-close">×</button>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
